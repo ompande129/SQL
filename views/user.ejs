@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,
+        tr,
+        th,
+        td {
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+        <a href="http://localhost:8080/user/create">create account</a>
+    <table>
+        <tr>
+            <th>id</th>
+            <th>username</th>
+            <th>email</th>
+        </tr>
+        <tr>
+            <td>
+                <% for(let user of users){ %>
+        <tr>
+
+            <td>
+                <%= user.id %>
+            </td>
+            <td>
+                <%= user.username %>
+            </td>
+            <td>
+                <%= user.email %>
+            </td>
+            <td>
+                 <form action="/user/<%= user.id %>/edit" method="get">
+                    <button>edit username</button>
+                </form>
+            </td>
+        </tr>
+        <% } %>
+            </td>
+
+            </tr>
+    </table>
+
+</body>
+
+</html>
